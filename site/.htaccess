@@ -1,0 +1,6 @@
+# BodyLita — protection (Apache). Sur Nginx, voir docs/deploy/nginx-bodylita.conf
+Options -Indexes
+<FilesMatch "\.(csv|log|json|lock|md|sha256|sample|bak|txt|py|sh)$|^\.|^(bodylita-config|order\.v.*)\.php$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/data(/|$)
