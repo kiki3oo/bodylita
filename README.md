@@ -14,7 +14,7 @@ Service isolé pour `bodylita.online` : page + `order.php`, sans base de donnée
 | `INITIAL_STOCK` | `10` par défaut, lu au premier démarrage seulement |
 | `TRUST_CLOUDFLARE` | `1` seulement si le domaine passe par Cloudflare |
 | `WHATSAPP`, `CALL_FROM` | numéros affichés |
-| `SELLER_NAME`, `SELLER_ADDRESS`, `SELLER_PHONE`, `SELLER_ICE`, `SELLER_EMAIL` | bloc vendeur, masqué tant que nom et téléphone sont vides |
+| `SELLER_NAME`, `SELLER_ADDRESS`, `SELLER_PHONE`, `SELLER_ICE`, `SELLER_EMAIL` | bloc vendeur, masqué tant que le nom est vide |
 
 Sans URL ou secret SANADOKOM, les commandes sont gardées et réessayées pendant 20 h, puis marquées en échec : configurer SANADOKOM **avant** les publicités.
 

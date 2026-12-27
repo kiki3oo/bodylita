@@ -27,7 +27,7 @@ window.CONFIG = {
   deliveryText: 'فابور لجميع المدن. المدة كنأكدوها معاك فمكالمة التأكيد حسب المدينة',
   whatsapp: '2126XXXXXXXX',        // رقم الواتساب بلا + (مثلاً 212612345678)
   callFrom: '',                    // الرقم اللي غادي تعيطو منو (اختياري)
-  /* معلومات البائع: عمّر غير بمعلومات حقيقية. القسم كيبقى مخبي حتى يتعمر name و phone */
+  /* معلومات البائع: عمّر غير بمعلومات حقيقية. القسم كيبقى مخبي حتى يتعمر name */
   seller: { name: '', ice: '', address: '', phone: '', email: '' },
   pixelId: '2454432238684622',       // Pixel ID ديالك من Events Manager (ما كيتشعلش البيكسل حتى تبدلو)
   endpoint: 'order.php',      // production: order.php = test 10 flacons (219 / 299)
@@ -1780,11 +1780,11 @@ $('#copyId').addEventListener('click', async () => {
 
 /* معلومات البائع والتواصل ديال الخصوصية */
 const S = C.seller || {};
-if (S.name && S.phone) {
+if (S.name) {
   const box = $('#sellerInfo');
   box.innerHTML = '<b>معلومات البائع:</b> ' + [S.name, S.ice && 'ICE: ' + S.ice, S.address, S.phone, S.email].filter(Boolean).map(esc).join(' · ');
   box.hidden = false;
-  $('#privContact').textContent = 'تواصل معانا: ' + [S.phone, S.email].filter(Boolean).join(' · ');
+  if (S.phone || S.email) $('#privContact').textContent = 'تواصل معانا: ' + [S.phone, S.email].filter(Boolean).join(' · ');
 }
 
 const ATTR = (() => { try { const a = JSON.parse(localStorage.getItem('bl_attr') || 'null'); return a && Date.now() - a.ts < 30 * 864e5 ? a : {}; } catch { return {}; } })();
