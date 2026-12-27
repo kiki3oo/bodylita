@@ -23,7 +23,7 @@ window.CONFIG = {
   },
   defaultOffer: 'double',
   /* بانر العرض: until = null يعني بلا عدّاد. حط تاريخ (مثلاً '2026-12-31T23:59:59+01:00') غير إلا كان العرض فعلاً كيسالي فداك النهار */
-  promo: { enabled: true, title: 'جوج قراعي بـ299 درهم — وفّر 139 درهم', until: null, sub: 'التوصيل فابور · الدفع عند الاستلام' },
+  promo: { enabled: true, title: 'قرعة بـ219 درهم · جوج بـ299 درهم', until: null, sub: 'التوصيل فابور · الدفع عند الاستلام' },
   deliveryText: 'فابور لجميع المدن. المدة كنأكدوها معاك فمكالمة التأكيد حسب المدينة',
   whatsapp: '2126XXXXXXXX',        // رقم الواتساب بلا + (مثلاً 212612345678)
   callFrom: '',                    // الرقم اللي غادي تعيطو منو (اختياري)
@@ -1213,6 +1213,26 @@ body{background:#fff}
   .x-trust{grid-template-columns:repeat(4,1fr)}
 }
 @media (max-width:370px){.x-hero h1{font-size:24px}.x-h2{font-size:22px}.x-ob-price b{font-size:33px}.x-steps b{font-size:13px}}
+
+/* ===== Offres côte à côte dans le hero, formulaire juste après ===== */
+.x-offers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.x-of{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border:1.5px solid var(--x-line);border-radius:var(--x-r);padding:16px 8px 10px;color:var(--x-ink);text-decoration:none;box-shadow:0 8px 20px #16211b0d}
+.x-of.best{border-color:var(--x-red)}
+.x-of-tag{position:absolute;top:-10px;background:var(--x-red);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.x-of-n{font-weight:800;font-size:15px}
+.x-of-p{font-weight:700;color:var(--x-red);line-height:1.2}
+.x-of-p b{font:800 34px/1.1 system-ui,sans-serif}
+.x-of small{font-size:12px;color:var(--x-mut);margin:2px 0 8px}
+.x-of-b{width:100%;background:var(--x-red);color:#fff;font-weight:800;font-size:15px;border-radius:12px;padding:11px 6px;margin-top:auto}
+@media (max-width:759px){
+  .x-hero{padding-bottom:18px}
+  .x-hero-img img{aspect-ratio:16/10;object-fit:cover;object-position:center 35%}
+  .x-hero-txt{padding-top:12px}
+  .x-lead{margin-bottom:18px}
+  .story-checkout{padding:22px 0 30px!important}
+  .story-checkout .st{margin-bottom:12px}
+  .story-checkout .st .tag,.story-checkout .csteps,.story-checkout .opromo{display:none}
+}
 /* align the existing order block with the V4.1 grid */
 #order>.w{max-width:1080px!important;padding-left:16px!important;padding-right:16px!important}
 .x-prec summary{list-style-position:inside}
@@ -1270,7 +1290,7 @@ body{background:#fff}
 
 <div class="bar"><div class="w">
   <span><svg class="ic"><use href="#i-cash"/></svg>الدفع عند الاستلام</span>
-  <span><svg class="ic"><use href="#i-check"/></svg>جوج قراعي بـ299 درهم</span>
+  <span><svg class="ic"><use href="#i-check"/></svg>قرعة بـ219 · جوج بـ299 درهم</span>
   <span class="x2"><svg class="ic"><use href="#i-truck"/></svg>التوصيل فابور لجميع المدن</span>
   <span class="x3"><svg class="ic"><use href="#i-phone"/></svg>مكالمة تأكيد قبل الإرسال</span>
 </div></div>
@@ -1288,83 +1308,35 @@ body{background:#fff}
   <figure class="x-hero-img">
     <picture><source media="(min-width:900px)" srcset="img/v4-hero-1300.webp"><img src="img/v4-hero-800.webp" width="1300" height="1040" alt="القرعة ديال BodyLita 200 مل فالدوش" fetchpriority="high" decoding="async"></picture>
     <span class="x-tag-ill">صورة توضيحية</span>
-    <span class="x-gift-pill">جوج بـ299 درهم</span>
+    <span class="x-gift-pill">قرعة بـ219 درهم</span>
   </figure>
   <div class="x-hero-txt">
     <p class="x-kicker">BodyLita · جيل دوش 200 مل</p>
     <h1>حبوب الضهر والكتاف؟<span>العناية كتبدا من الدوش.</span></h1>
     <p class="x-lead">جيل دوش للجلدة المعرّضة للحبوب: كينظف وكيقشّر بلطف، بلاصة الجيل ديالك.</p>
-    <div class="x-offer-box" id="hbuy">
-      <div class="x-ob-top"><span class="x-badge-red">أحسن عرض</span><span class="x-ob-name">جوج قراعي</span></div>
-      <div class="x-ob-price"><b>299</b><span>درهم</span><small>2 × 200 مل = 400 مل</small></div>
-      <a href="#order" class="x-btn" data-cta data-pick="double">بغيت جوج قراعي <svg class="ic"><use href="#i-arrow"/></svg></a>
-      <ul class="x-ticks"><li>التوصيل فابور</li><li>الدفع عند الاستلام</li><li>مكالمة تأكيد</li></ul>
+    <div class="x-offers" id="hbuy">
+      <a class="x-of" href="#order" data-cta data-pick="single">
+        <span class="x-of-n">قرعة وحدة</span>
+        <span class="x-of-p"><b>219</b> درهم</span>
+        <small>200 مل · باش تجرّب</small>
+        <span class="x-of-b">اطلب قرعة</span>
+      </a>
+      <a class="x-of best" href="#order" data-cta data-pick="double">
+        <span class="x-of-tag">أحسن عرض</span>
+        <span class="x-of-n">جوج قراعي</span>
+        <span class="x-of-p"><b>299</b> درهم</span>
+        <small>150 درهم للقرعة · وفّر 139</small>
+        <span class="x-of-b">اطلب جوج</span>
+      </a>
     </div>
-    <a class="x-more" href="#order" data-cta data-pick="single">بغيتي غير تجرّب؟ قرعة وحدة بـ219 درهم</a>
+    <ul class="x-ticks center"><li>التوصيل فابور</li><li>الدفع عند الاستلام</li><li>مكالمة تأكيد</li></ul>
   </div>
 </div></header>
-
-<!-- ================= V4.1 · 2 PROBLEM ================= -->
-<section class="x-sec x-mint" id="problem"><div class="x-w">
-  <p class="x-kicker">المشكل</p>
-  <h2 class="x-h2">ما كتشوفهمش فالمراية…<span>ولكن الناس كيشوفوهم.</span></h2>
-  <div class="x-zones">
-    <figure><img src="img/v41-zone-dos.webp" width="480" height="480" alt="حبوب فالضهر" loading="lazy" decoding="async"><figcaption>الضهر</figcaption></figure>
-    <figure><img src="img/v41-zone-epaules.webp" width="480" height="480" alt="حبوب فالكتف" loading="lazy" decoding="async"><figcaption>الكتاف</figcaption></figure>
-    <figure><img src="img/v42-zone-sadr.webp" width="480" height="480" alt="حبوب فالصدر" loading="lazy" decoding="async"><figcaption>الصدر</figcaption></figure>
-  </div>
-  <p class="x-note">العرق، الاحتكاك مع الحوايج، والبلايص اللي يدك ما كتوصلش ليها فالدوش.</p>
-</div></section>
-
-<!-- ================= V4.1 · 3 SOLUTION (benefits + ingredients) ================= -->
-<section class="x-sec" id="formula"><div class="x-w">
-  <div class="x-sol">
-    <figure class="x-pack"><img src="img/v41-packshot.webp" width="560" height="962" alt="القرعة ديال BodyLita 200 مل" loading="lazy" decoding="async"></figure>
-    <div class="x-sol-txt">
-      <p class="x-kicker">الحل</p>
-      <h2 class="x-h2">ماشي كريمة، ماشي دوا.<span>جيل دوش للجلدة المعرّضة للحبوب.</span></h2>
-      <ul class="x-checks">
-        <li><b>كينظف الجسم</b> وكيحيد العرق والدهون.</li>
-        <li><b>كيقشّر بلطف</b> الخلايا الميتة اللي كتسد المسام.</li>
-        <li><b>كيعتني بالجلدة</b> فنفس الخطوة، بلا كريمة زايدة.</li>
-      </ul>
-      <div class="x-ingr"><span>حمض الغليكوليك</span><span>زنك PCA</span><span>بيتا غلوكان</span><span>ريتينول</span></div>
-      <div class="x-both">
-        <figure><img src="img/v42-femme.webp" width="480" height="452" alt="امرأة ماسكة القرعة ديال BodyLita 200 مل" loading="lazy" decoding="async"><span class="x-both-ill">صورة توضيحية</span></figure>
-        <div><span class="x-both-tag">للرجال والنساء</span><p>نفس الروتين فالدوش، للضهر، الكتاف والصدر.</p></div>
-      </div>
-      <p class="x-small">200 مل · مضخة · للجسم فقط، ماشي للوجه.</p>
-    </div>
-  </div>
-</div></section>
-
-<!-- ================= V4.1 · 4 HOW TO USE ================= -->
-<section class="x-sec x-cream" id="how"><div class="x-w">
-  <p class="x-kicker">طريقة الاستعمال</p>
-  <h2 class="x-h2">روتين ساهل فالدوش.</h2>
-  <ol class="x-steps">
-    <li><img src="img/v41-step-1.webp" width="480" height="480" alt="ضغطة ديال الجيل فاليد" loading="lazy" decoding="async"><i>1</i><b>ضغطة فاليد</b><small>على جلدة مبلولة</small></li>
-    <li><img src="img/v41-step-2.webp" width="480" height="480" alt="تدليك الكتف بالرغوة" loading="lazy" decoding="async"><i>2</i><b>دلّك بلطف</b><small>الضهر، الكتاف والصدر</small></li>
-    <li><img src="img/v41-step-3.webp" width="480" height="480" alt="الما ديال الدوش" loading="lazy" decoding="async"><i>3</i><b>شلّل مزيان</b><small>حسب المكتوب فالعبوة</small></li>
-  </ol>
-</div></section>
-
-<!-- ================= V4.1 · 5 PROMO ================= -->
-<section class="x-sec x-promo" id="offer"><div class="x-w">
-  <div class="x-promo-card">
-    <p class="x-promo-k">العرض</p>
-    <h2 class="x-h2">جوج قراعي<span class="red">غير بـ299 درهم</span></h2>
-    <figure class="x-pack5"><img src="img/pack2-800.webp" srcset="img/pack2-800.webp 800w, img/pack2-1200.webp 1200w" sizes="(min-width:900px) 640px, 92vw" width="1500" height="800" alt="جوج قراعي BodyLita ديال 200 مل" loading="lazy" decoding="async"></figure>
-    <p class="x-plus">غير بـ<b>80 درهم</b> زيادة على قرعة وحدة، تاخد <b>القرعة الثانية</b>.</p>
-    <ul class="x-ticks center"><li>2 × 200 مل = 400 مل</li><li>التوصيل فابور</li><li>الدفع عند الاستلام</li></ul>
-    <a href="#order" class="x-btn" data-cta data-pick="double">بغيت جوج قراعي بـ299 درهم <svg class="ic"><use href="#i-arrow"/></svg></a>
-  </div>
-</div></section>
 
 <!-- ================= ORDER ================= -->
 <section class="order story-scene story-checkout" id="order">
   <div class="w">
-    <div class="st"><span class="tag">الطلب</span><h2>اطلب دابا، <span class="g">وخلّص عند الاستلام</span></h2><p>اختار العرض وعمّر 3 معلومات. غادي نتاصلو بيك للتأكيد قبل الإرسال.</p></div>
+    <div class="st"><span class="tag">الطلب</span><h2>اطلب دابا، <span class="g">وخلّص عند الاستلام</span></h2><p>اختار العرض وعمّر 3 معلومات، وغادي نعيطو ليك للتأكيد.</p></div>
     <div class="ogrid">
       <div class="oside">
         <div class="bigimg"><img src="product.webp" alt="BodyLita 200ml" loading="lazy" width="380" height="1004"></div>
@@ -1439,6 +1411,64 @@ body{background:#fff}
     </div>
   </div>
 </section>
+
+<!-- ================= V4.1 · 2 PROBLEM ================= -->
+<section class="x-sec x-mint" id="problem"><div class="x-w">
+  <p class="x-kicker">المشكل</p>
+  <h2 class="x-h2">ما كتشوفهمش فالمراية…<span>ولكن الناس كيشوفوهم.</span></h2>
+  <div class="x-zones">
+    <figure><img src="img/v41-zone-dos.webp" width="480" height="480" alt="حبوب فالضهر" loading="lazy" decoding="async"><figcaption>الضهر</figcaption></figure>
+    <figure><img src="img/v41-zone-epaules.webp" width="480" height="480" alt="حبوب فالكتف" loading="lazy" decoding="async"><figcaption>الكتاف</figcaption></figure>
+    <figure><img src="img/v42-zone-sadr.webp" width="480" height="480" alt="حبوب فالصدر" loading="lazy" decoding="async"><figcaption>الصدر</figcaption></figure>
+  </div>
+  <p class="x-note">العرق، الاحتكاك مع الحوايج، والبلايص اللي يدك ما كتوصلش ليها فالدوش.</p>
+</div></section>
+
+<!-- ================= V4.1 · 3 SOLUTION (benefits + ingredients) ================= -->
+<section class="x-sec" id="formula"><div class="x-w">
+  <div class="x-sol">
+    <figure class="x-pack"><img src="img/v41-packshot.webp" width="560" height="962" alt="القرعة ديال BodyLita 200 مل" loading="lazy" decoding="async"></figure>
+    <div class="x-sol-txt">
+      <p class="x-kicker">الحل</p>
+      <h2 class="x-h2">ماشي كريمة، ماشي دوا.<span>جيل دوش للجلدة المعرّضة للحبوب.</span></h2>
+      <ul class="x-checks">
+        <li><b>كينظف الجسم</b> وكيحيد العرق والدهون.</li>
+        <li><b>كيقشّر بلطف</b> الخلايا الميتة اللي كتسد المسام.</li>
+        <li><b>كيعتني بالجلدة</b> فنفس الخطوة، بلا كريمة زايدة.</li>
+      </ul>
+      <div class="x-ingr"><span>حمض الغليكوليك</span><span>زنك PCA</span><span>بيتا غلوكان</span><span>ريتينول</span></div>
+      <div class="x-both">
+        <figure><img src="img/v42-femme.webp" width="480" height="452" alt="امرأة ماسكة القرعة ديال BodyLita 200 مل" loading="lazy" decoding="async"><span class="x-both-ill">صورة توضيحية</span></figure>
+        <div><span class="x-both-tag">للرجال والنساء</span><p>نفس الروتين فالدوش، للضهر، الكتاف والصدر.</p></div>
+      </div>
+      <p class="x-small">200 مل · مضخة · للجسم فقط، ماشي للوجه.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= V4.1 · 4 HOW TO USE ================= -->
+<section class="x-sec x-cream" id="how"><div class="x-w">
+  <p class="x-kicker">طريقة الاستعمال</p>
+  <h2 class="x-h2">روتين ساهل فالدوش.</h2>
+  <ol class="x-steps">
+    <li><img src="img/v41-step-1.webp" width="480" height="480" alt="ضغطة ديال الجيل فاليد" loading="lazy" decoding="async"><i>1</i><b>ضغطة فاليد</b><small>على جلدة مبلولة</small></li>
+    <li><img src="img/v41-step-2.webp" width="480" height="480" alt="تدليك الكتف بالرغوة" loading="lazy" decoding="async"><i>2</i><b>دلّك بلطف</b><small>الضهر، الكتاف والصدر</small></li>
+    <li><img src="img/v41-step-3.webp" width="480" height="480" alt="الما ديال الدوش" loading="lazy" decoding="async"><i>3</i><b>شلّل مزيان</b><small>حسب المكتوب فالعبوة</small></li>
+  </ol>
+</div></section>
+
+<!-- ================= V4.1 · 5 PROMO ================= -->
+<section class="x-sec x-promo" id="offer"><div class="x-w">
+  <div class="x-promo-card">
+    <p class="x-promo-k">العرض</p>
+    <h2 class="x-h2">جوج قراعي<span class="red">غير بـ299 درهم</span></h2>
+    <figure class="x-pack5"><img src="img/pack2-800.webp" srcset="img/pack2-800.webp 800w, img/pack2-1200.webp 1200w" sizes="(min-width:900px) 640px, 92vw" width="1500" height="800" alt="جوج قراعي BodyLita ديال 200 مل" loading="lazy" decoding="async"></figure>
+    <p class="x-plus">غير بـ<b>80 درهم</b> زيادة على قرعة وحدة، تاخد <b>القرعة الثانية</b>.</p>
+    <ul class="x-ticks center"><li>2 × 200 مل = 400 مل</li><li>التوصيل فابور</li><li>الدفع عند الاستلام</li></ul>
+    <a href="#order" class="x-btn" data-cta data-pick="double">بغيت جوج قراعي بـ299 درهم <svg class="ic"><use href="#i-arrow"/></svg></a>
+  </div>
+</div></section>
+
 
 
 <!-- ================= V4.1 · 7 TRUST + PRECAUTIONS + FAQ ================= -->
@@ -1602,7 +1632,7 @@ $('#offers').innerHTML = keys.map(k => {
   const o = C.offers[k], full = unit * o.qty, save = full - o.price, per = Math.round(o.price / o.qty);
   const pct = save > 0 ? Math.round((save / full) * 100) : 0;
   const freeN = o.paid ? o.qty - o.paid : 0;
-  const imgs = Array.from({length:o.paid || o.qty}, () => '<img src="product.webp" alt="">').join('') + Array.from({length:freeN}, () => '<span class="freeb"><img src="product.webp" alt="قرعة فابور"><span class="ft">فابور</span></span>').join('');
+  const imgs = Array.from({length:o.paid || o.qty}, () => '<img src="product.webp" width="380" height="1004" alt="">').join('') + Array.from({length:freeN}, () => '<span class="freeb"><img src="product.webp" width="380" height="1004" alt="قرعة فابور"><span class="ft">فابور</span></span>').join('');
   return `<label class="offer" data-k="${k}"><input type="radio" name="offer" value="${k}">
     ${o.badge ? `<span class="bdg">${o.badge}</span>` : ''}<span class="rd"></span><span class="imgs">${imgs}</span>
     <span class="t"><b>${o.label}</b><small>${o.note}</small>${o.qty > 1 ? `<span class="unit-p">${per} ${C.currency} للقرعة (-${pct}%)</span>` : ''}</span>
@@ -1621,6 +1651,11 @@ const paint = () => {
   const sv = unit * o.qty - o.price;
   $('#stickyLabel').textContent = o.label + (sv > 0 ? ` · وفّر ${sv} درهم` : ' · توصيل فابور');
   $('#stickyPrice').textContent = fmt(o.price);
+  /* قبل ما يختار الكليان: كنبينو أرخص ثمن */
+  if (!window.__picked) {
+    $('#stickyLabel').textContent = 'التوصيل فابور · ابتداءً من';
+    $('#stickyPrice').textContent = fmt(C.offers.single.price);
+  }
   $$('.hoff').forEach(a => a.classList.toggle('on', a.dataset.pick === k));
 };
 form.querySelector(`input[value="${C.defaultOffer}"]`).checked = true;
