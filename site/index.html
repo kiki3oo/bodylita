@@ -106,6 +106,7 @@ section{padding:72px 0;position:relative}
 .nav{border-bottom:1px solid var(--line);background:rgba(255,255,255,.92);backdrop-filter:blur(8px);position:sticky;top:0;z-index:40}
 .nav .w{display:flex;justify-content:space-between;align-items:center;height:58px}
 .logo{font-weight:700;font-size:19px;letter-spacing:3px;direction:ltr;color:var(--ink)}
+.wa-ask{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:12px;padding:8px 14px;border:1.5px solid #128c4b;border-radius:12px;background:#fff;color:#0f6b3a;font-size:15px;font-weight:600;text-decoration:none}.wa-ask[hidden]{display:none}.wa-ask .ic{width:20px;height:20px}
 .logo img{display:block;width:150px;height:auto}footer .logo img{width:190px;margin:0 auto}
 .nav-r{display:flex;align-items:center;gap:16px}
 .nav-status{display:none;align-items:center;gap:8px;font-size:13.5px;color:var(--mut);font-weight:500}
@@ -1330,6 +1331,7 @@ body{background:#fff}
       </a>
     </div>
     <ul class="x-ticks center"><li>التوصيل فابور</li><li>الدفع عند الاستلام</li><li>مكالمة تأكيد</li></ul>
+    <a class="wa-ask hero-ask" data-wa-ask target="_blank" rel="noopener" hidden><svg class="ic"><use href="#i-wa"/></svg>عندك سؤال؟ كتب لينا فالواتساب</a>
   </div>
 </div></header>
 
@@ -1386,6 +1388,7 @@ body{background:#fff}
           <div class="sum" id="sum" aria-live="polite"></div>
           <button class="btn" id="go" type="submit">أكّد الطلب ديالي</button>
           <div class="msg" id="msg" role="alert"></div>
+          <a class="wa-ask form-ask" data-wa-ask target="_blank" rel="noopener" hidden><svg class="ic"><use href="#i-wa"/></svg>عندك سؤال؟ كتب لينا فالواتساب</a>
           <p class="small"><svg class="ic"><use href="#i-lock"/></svg><span>معلوماتك كنستعملوها لمعالجة الطلب والتواصل والتوصيل. ما كتخلص والو دابا. كتجاوب على مكالمة التأكيد، ومن بعد كتخلص كاش للموزع ملي يوصلك الكولي.</span></p>
         </form>
 
@@ -1782,6 +1785,13 @@ let ic = false;
 const initCheckout = () => { if (!ic && window.fbq) { fbq('track', 'InitiateCheckout'); ic = true; } };
 $$('[data-cta]').forEach(a => a.addEventListener('click', initCheckout));
 form.addEventListener('focusin', initCheckout, {once:true});
+
+/* question WhatsApp : visible seulement si le numéro est réglé ; événement Contact, pas Lead */
+if (C.whatsapp && !/X/.test(C.whatsapp)) document.querySelectorAll('[data-wa-ask]').forEach(a => {
+  a.href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent('السلام، عندي سؤال على BodyLita (جيل دوش للحبوب): ')}`;
+  a.hidden = false;
+  a.addEventListener('click', () => { if (window.fbq) fbq('track', 'Contact', {content_name: 'BodyLita'}); });
+});
 
 /* submit & thank-you */
 const show = (d, o) => {
