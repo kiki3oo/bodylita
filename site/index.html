@@ -30,6 +30,7 @@ window.CONFIG = {
   /* معلومات البائع: عمّر غير بمعلومات حقيقية. القسم كيبقى مخبي حتى يتعمر name */
   seller: { name: '', ice: '', address: '', phone: '', email: '' },
   pixelId: '2454432238684622',       // Pixel ID ديالك من Events Manager (ما كيتشعلش البيكسل حتى تبدلو)
+  clarityId: '1002uhx4qad',        // Microsoft Clarity: تسجيل الزيارات (خاوي = طافي)
   endpoint: 'order.php',      // production: order.php = test 10 flacons (219 / 299)
   showLowStock: false,             // true = يبان 'باقي X قراعي' (غير إلا كان stock.json مضبوط ومحيّن)
 
@@ -65,6 +66,12 @@ if (!window.BL_QA && CONFIG.pixelId && CONFIG.pixelId !== 'YOUR_PIXEL_ID') {
   t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
   document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', CONFIG.pixelId); fbq('track', 'PageView');
+}
+/* Microsoft Clarity: القسم ديال الطلب مخبي (data-clarity-mask)، والتسجيل كيوقف قبل ما تبان صفحة الشكر حيت فيها معلومات الكليان */
+if (!window.BL_QA && CONFIG.clarityId) {
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script',CONFIG.clarityId);
 }
 </script>
 
@@ -1350,7 +1357,7 @@ body{background:#fff}
         </ul>
       </div>
 
-      <div class="ocard">
+      <div class="ocard" data-clarity-mask="true">
         <form id="f" novalidate>
           <div class="csteps" aria-hidden="true">
             <span class="on">1. اختار العرض</span>
@@ -1527,7 +1534,7 @@ body{background:#fff}
   <details class="bl-priv" id="privacy"><summary>سياسة الخصوصية</summary>
     <p><b>شنو كنجمعو:</b> الاسم، رقم التيليفون، العنوان والعرض اللي اخترتي. وكنسجلو حتى معلومات تقنية بحال عنوان IP ونوع المتصفح والإعلان اللي جيتي منو.</p>
     <p><b>علاش:</b> باش نأكدو الطلب، نوصلوه، نحاربو الطلبات المزورة، ونقيسو الإعلانات ديالنا.</p>
-    <p><b>مع من كنتشاركوها:</b> شركة التوصيل، والأدوات اللي كنسيرو بيها الطلبات، وMeta (فيسبوك وإنستغرام) لقياس الإعلانات. ما كنبيعوش المعلومات ديالك.</p>
+    <p><b>مع من كنتشاركوها:</b> شركة التوصيل، والأدوات اللي كنسيرو بيها الطلبات، وMeta (فيسبوك وإنستغرام) لقياس الإعلانات، وMicrosoft Clarity باش نشوفو كيفاش كيتستعمل الموقع (بلا الاسم والرقم والعنوان). ما كنبيعوش المعلومات ديالك.</p>
     <p><b>الحقوق ديالك:</b> حسب القانون 09-08، عندك الحق تطلب تشوف المعلومات ديالك، تصححها، ولا تعترض على الاستعمال ديالها. <span id="privContact">قولها لينا فمكالمة التأكيد.</span></p>
   </details>
 </footer>
@@ -1785,12 +1792,13 @@ let ic = false;
 const initCheckout = () => { if (!ic && window.fbq) { fbq('track', 'InitiateCheckout'); ic = true; } };
 $$('[data-cta]').forEach(a => a.addEventListener('click', initCheckout));
 form.addEventListener('focusin', initCheckout, {once:true});
+form.addEventListener('focusin', () => { if (window.clarity) clarity('event', 'form_start'); }, {once:true});
 
 /* question WhatsApp : visible seulement si le numéro est réglé ; événement Contact, pas Lead */
 if (C.whatsapp && !/X/.test(C.whatsapp)) document.querySelectorAll('[data-wa-ask]').forEach(a => {
   a.href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent('السلام، عندي سؤال على BodyLita (جيل دوش للحبوب): ')}`;
   a.hidden = false;
-  a.addEventListener('click', () => { if (window.fbq) fbq('track', 'Contact', {content_name: 'BodyLita'}); });
+  a.addEventListener('click', () => { if (window.fbq) fbq('track', 'Contact', {content_name: 'BodyLita'}); if (window.clarity) clarity('event', 'whatsapp_click'); });
 });
 
 /* submit & thank-you */
@@ -1864,6 +1872,7 @@ form.addEventListener('submit', async e => {
     try { sessionStorage.removeItem(DRAFT_KEY); } catch {}
     /* Lead غير للطلبيات الجداد والعاديين (السيرفر كيقرر: ماشي مكرر، ماشي تصحيح، ماشي مشكوك) */
     if (window.fbq && data.track === true) fbq('track', 'Lead', {value:o.price, currency:'MAD', content_name:o.label, num_items:o.qty}, {eventID: data.id});
+    if (window.clarity) { if (data.track === true) clarity('event', 'order_ok'); clarity('stop'); }
     show({...payload, id: data.id}, o);
   } catch (err) {
     msg.style.display = 'block';
