@@ -21,3 +21,5 @@ Sans URL ou secret SANADOKOM, les commandes sont gardées et réessayées pendan
 - Test sans effet : `https://bodylita.online/?qa=1`
 - État des envois : `php order.php --status` dans la console du service
 - Modifier le stock : écrire `{"units": N}` dans `/data/stock.json`
+
+Microsoft Clarity : `clarityId` dans `site/index.html` (vide = désactivé, aussi désactivé avec `?qa=1`). Le bloc de commande est masqué et l'enregistrement s'arrête avant la page de remerciement. Événements : `form_start`, `whatsapp_click`, `order_ok`.
